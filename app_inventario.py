@@ -11,8 +11,17 @@ UMBRAL_POR_DEFECTO = 5
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 
 st.set_page_config(page_title="Inventario PATITO S.R.L.", layout="wide")
-st.title("Microaplicación de Control y Reposición de Inventario — PATITO S.R.L.")
-st.caption("Carga el archivo Excel, ajusta el umbral de stock y genera el reporte formateado.")
+st.markdown("""
+<style>
+    .stApp { background-color: #F2F3F5; }
+    h1 { color: #0F2A44 !important; font-size: 28px !important; }
+    h2, h3 { color: #0F2A44 !important; }
+    .stButton > button { background-color: #0F2A44; color: white; border-radius: 4px; }
+</style>
+""", unsafe_allow_html=True)
+st.markdown("### PATITO S.R.L.")
+st.markdown("**Sistema de Control y Reposición de Inventario**")
+st.markdown("---")
 
 
 def cargar_y_validar_excel(archivo_subido) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
